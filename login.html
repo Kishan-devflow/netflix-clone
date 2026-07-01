@@ -22,9 +22,13 @@
         <input id="email" name="email" type="email" required />
 
         <label for="password" data-i18n="password_label">Password</label>
-        <input id="password" name="password" type="password" required />
+        <div style="display:flex;align-items:center;gap:8px;">
+          <input id="password" name="password" type="password" required style="flex:1;" />
+          <button type="button" id="toggle-password" class="btn" style="padding:6px 10px;">Show</button>
+        </div>
 
         <button class="btn btn-red" type="submit" data-i18n="login_button">Sign In</button>
+        <div id="login-status" style="min-height:24px;font-weight:600;"></div>
       </form>
     </main>
 
@@ -39,9 +43,39 @@
           if (emailInput) emailInput.value = email;
         }
 
-        document.getElementById('login-form').addEventListener('submit', function(e){
+        const form = document.getElementById('login-form');
+        const statusMessage = document.getElementById('login-status');
+        const passwordInput = document.getElementById('password');
+        const togglePasswordBtn = document.getElementById('toggle-password');
+
+        if (togglePasswordBtn && passwordInput) {
+          togglePasswordBtn.addEventListener('click', () => {
+            const isHidden = passwordInput.type === 'password';
+            passwordInput.type = isHidden ? 'text' : 'password';
+            togglePasswordBtn.textContent = isHidden ? 'Hide' : 'Show';
+          });
+        }
+
+        form.addEventListener('submit', function(e){
           e.preventDefault();
-          alert('This is a demo sign-in. No backend is connected.');
+
+          const enteredEmail = document.getElementById('email').value.trim().toLowerCase();
+          const enteredPassword = document.getElementById('password').value;
+          const validCredentials = [
+            { email: 'kishankishu123@gmail.com', password: 'Kishan#30' },
+            { email: 'kishan@gmail.com', password: 'Kishan#20' }
+          ];
+
+          const isValidLogin = validCredentials.some(
+            (credential) => enteredEmail === credential.email && enteredPassword === credential.password
+          );
+
+          if (isValidLogin) {
+            window.location.href = 'welcome.html';
+          } else {
+            statusMessage.textContent = 'Enter the correct password. Try again.';
+            statusMessage.style.color = '#ff6b6b';
+          }
         });
       })();
     </script>
