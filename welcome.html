@@ -11,8 +11,13 @@
 
       body {
         margin: 0;
-        font-family: 'Poppins', sans-serif;
-        background: radial-gradient(circle at top, #3b0d0d 0%, #080808 45%, #000 100%);
+        font-family: "Poppins", sans-serif;
+        background: radial-gradient(
+          circle at top,
+          #3b0d0d 0%,
+          #080808 45%,
+          #000 100%
+        );
         color: white;
         min-height: 100vh;
       }
@@ -29,7 +34,7 @@
 
       .welcome-page::before,
       .welcome-page::after {
-        content: '';
+        content: "";
         position: absolute;
         border-radius: 50%;
         filter: blur(60px);
@@ -57,7 +62,7 @@
         z-index: 2;
         width: min(720px, 100%);
         background: rgba(10, 10, 10, 0.82);
-        border: 1px solid rgba(255,255,255,0.14);
+        border: 1px solid rgba(255, 255, 255, 0.14);
         backdrop-filter: blur(16px);
         box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
         border-radius: 24px;
@@ -89,6 +94,14 @@
         margin: 0 0 24px;
       }
 
+      .launch-note {
+        color: #ffdddd;
+        font-size: 0.98rem;
+        margin-top: -10px;
+        margin-bottom: 26px;
+        opacity: 0.9;
+      }
+
       .feature-grid {
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -100,7 +113,7 @@
         padding: 14px 10px;
         border-radius: 14px;
         background: rgba(255, 255, 255, 0.06);
-        border: 1px solid rgba(255,255,255,0.08);
+        border: 1px solid rgba(255, 255, 255, 0.08);
         font-size: 0.95rem;
       }
 
@@ -110,7 +123,9 @@
         padding: 10px 20px;
         border-radius: 999px;
         font-weight: 600;
-        transition: transform 0.2s ease, box-shadow 0.2s ease;
+        transition:
+          transform 0.2s ease,
+          box-shadow 0.2s ease;
       }
 
       .btn:hover {
@@ -139,7 +154,190 @@
       <div class="welcome-card">
         <div class="welcome-badge">Access Granted</div>
         <h1>WELCOME to netflix clone</h1>
-        <p>Your login was successful. Enjoy a polished preview of your streaming experience.</p>
+        <p>
+          Your login was successful. Enjoy a polished preview of your streaming
+          experience.
+        </p>
+        <p class="launch-note">
+          Site is launching soon in <strong>Dev Mode</strong> — stay tuned for
+          the full streaming launch.
+        </p>
+
+        <div class="feature-grid">
+          <div class="feature">🎬 Watch amazing movies</div>
+          <div class="feature">✨ Enjoy a sleek experience</div>
+          <div class="feature">🔔 Stay updated with new releases</div>
+        </div>
+
+        <a href="index.html" class="btn btn-red">Back to Home</a>
+      </div>
+    </div>
+  </body>
+</html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Welcome to Netflix Clone</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Poppins", sans-serif;
+        background: radial-gradient(
+          circle at top,
+          #3b0d0d 0%,
+          #080808 45%,
+          #000 100%
+        );
+        color: white;
+        min-height: 100vh;
+      }
+
+      .welcome-page {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .welcome-page::before,
+      .welcome-page::after {
+        content: "";
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(60px);
+        opacity: 0.4;
+      }
+
+      .welcome-page::before {
+        width: 280px;
+        height: 280px;
+        background: #ff3d3d;
+        top: 10%;
+        left: 5%;
+      }
+
+      .welcome-page::after {
+        width: 320px;
+        height: 320px;
+        background: #7f1d1d;
+        bottom: 8%;
+        right: 5%;
+      }
+
+      .welcome-card {
+        position: relative;
+        z-index: 2;
+        width: min(720px, 100%);
+        background: rgba(10, 10, 10, 0.82);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        backdrop-filter: blur(16px);
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+        border-radius: 24px;
+        padding: 36px;
+        text-align: center;
+      }
+
+      .welcome-badge {
+        display: inline-block;
+        margin-bottom: 14px;
+        padding: 8px 14px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.1);
+        color: #ffb3b3;
+        font-size: 13px;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        font-size: clamp(2rem, 4vw, 3rem);
+        margin: 0 0 12px;
+        color: #fff;
+      }
+
+      p {
+        color: #d1d1d1;
+        font-size: 1.05rem;
+        margin: 0 0 24px;
+      }
+
+      .launch-note {
+        color: #ffdddd;
+        font-size: 0.98rem;
+        margin-top: -10px;
+        margin-bottom: 26px;
+        opacity: 0.9;
+      }
+
+      .feature-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+        margin: 24px 0 26px;
+      }
+
+      .feature {
+        padding: 14px 10px;
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        font-size: 0.95rem;
+      }
+
+      .btn {
+        display: inline-block;
+        text-decoration: none;
+        padding: 10px 20px;
+        border-radius: 999px;
+        font-weight: 600;
+        transition:
+          transform 0.2s ease,
+          box-shadow 0.2s ease;
+      }
+
+      .btn:hover {
+        transform: translateY(-2px);
+      }
+
+      .btn-red {
+        background: linear-gradient(135deg, #ff2d2d, #b10404);
+        color: white;
+        box-shadow: 0 10px 24px rgba(255, 45, 45, 0.35);
+      }
+
+      @media (max-width: 700px) {
+        .feature-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .welcome-card {
+          padding: 24px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="welcome-page">
+      <div class="welcome-card">
+        <div class="welcome-badge">Access Granted</div>
+        <h1>WELCOME to netflix clone</h1>
+        <p>
+          Your login was successful. Enjoy a polished preview of your streaming
+          experience.
+        </p>
+        <p class="launch-note">
+          Site is launching soon in <strong>Dev Mode</strong> — stay tuned for
+          the full streaming launch.
+        </p>
 
         <div class="feature-grid">
           <div class="feature">🎬 Watch amazing movies</div>
